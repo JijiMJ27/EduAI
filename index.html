@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAI პლატფორმა - სტუდენტის პანელი</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- კინემატოგრაფიული ჩასატვირთი ეკრანი (Splash Screen) -->
+    <div id="splash-screen">
+        <div class="splash-logo">Edu<span>AI</span></div>
+        <div class="splash-loader"></div>
+    </div>
+
+    <!-- მთავარი აპლიკაციის კონტეინერი -->
+    <div class="app-container" id="app-main">
+        
+        <!-- მარცხენა მენიუ (Sidebar) -->
+        <aside class="sidebar">
+            <div class="logo">Edu<span>AI</span></div>
+            <nav class="side-nav">
+                <a href="#" class="nav-link active" data-view="dashboard-view">🏠 მთავარი პანელი</a>
+                <a href="#" class="nav-link" data-view="courses-view">📚 ჩემი კურსები</a>
+                <a href="#" class="nav-link" data-view="roadmap-view">🗺️ სასწავლო გეგმა</a>
+                <a href="#" class="nav-link" data-view="analytics-view">📊 ანალიტიკა</a>
+                <a href="#" class="nav-link" data-view="profile-view">👤 ჩემი პროფილი</a>
+                <a href="#" class="nav-link" data-view="settings-view">⚙️ პარამეტრები</a>
+            </nav>
+            
+            <!-- მომხმარებლის ზოგადი ბლოკი საიდბარში -->
+            <div class="user-profile-box" id="sidebar-user-btn">
+                <div class="avatar">👤</div>
+                <div class="user-info">
+                    <h4>სტუდენტის პროფილი</h4>
+                    <p>Premium მომხმარებელი</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- მთავარი კონტენტი -->
+        <main class="main-content">
+            
+            <!-- ზედა ზოლი (Header) -->
+            <header class="top-bar">
+                <h1 id="page-title">გამარჯობა! რისი სწავლა გსურს დღეს?</h1>
+                <div class="stats-header">
+                    <span class="stat-badge">🔥 5 დღიანი სტრიკი</span>
+                    <span class="stat-badge">🏆 1250 ქულა</span>
+                </div>
+            </header>
+
+            <!-- კონტენტის დინამიკური არეალები -->
+            <div class="content-body">
+                
+                <!-- 1. მთავარი პანელი -->
+                <div id="dashboard-view" class="view-section active">
+                    <div class="dashboard-grid">
+                        <!-- AI ჩატი -->
+                        <div class="chat-section">
+                            <div class="section-header">
+                                <h3>🤖 EduAI პერსონალური რეპეტიტორი</h3>
+                                <span class="status-online">● ხაზზეა</span>
+                            </div>
+                            <div class="chat-box" id="chat-box">
+                                <div class="message ai animate-fade-up">
+                                    <p>გამარჯობა! მე ვარ შენი პერსონალური AI ასისტენტი. მითხარი, რა თემაზე გსურს დღეს ახალი სასწავლო გეგმის (Roadmap) შექმნა ან რაში გჭირდება დახმარება?</p>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" id="user-input" placeholder="მაგ: ამიხსენი მონაცემთა ბაზები ან შექმენი Python-ის კურსი...">
+                                <button id="send-btn">გაგზავნა</button>
+                            </div>
+                        </div>
+
+                        <!-- მარჯვენა მინი პანელი -->
+                        <div class="sidebar-right">
+                            <div class="info-card">
+                                <h4>მიმდინარე სტატუსი</h4>
+                                <div class="progress-container">
+                                    <div class="progress-bar" id="dash-progress" style="width: 65%;"></div>
+                                </div>
+                                <p id="dash-progress-text">კურსის 65% დასრულებულია</p>
+                            </div>
+                            <div class="info-card">
+                                <h4>📌 მიმდინარე გეგმა</h4>
+                                <ul class="mini-roadmap" id="dash-roadmap">
+                                    <li class="done">✓ შესავალი მოდული</li>
+                                    <li class="done">✓ პრაქტიკული ბაზისი</li>
+                                    <li class="current">⚡ მიმდინარე ქვიზი</li>
+                                    <li class="locked">🔒 ფინალური პროექტი</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. ჩემი კურსები -->
+                <div id="courses-view" class="view-section">
+                    <div class="section-title-embedded"><h2>📚 შენი საგანმანათლებლო კურსები</h2></div>
+                    <div class="courses-grid">
+                        <div class="course-card">
+                            <span class="badge">AI გენერირებული</span>
+                            <h3>Python პროგრამირების საფუძვლები</h3>
+                            <p>პროგრესი: 80%</p>
+                            <div class="progress-container"><div class="progress-bar" style="width: 80%;"></div></div>
+                            <button class="btn-action">კურსის გაგრძელება</button>
+                        </div>
+                        <div class="course-card">
+                            <span class="badge">AI გენერირებული</span>
+                            <h3>UI/UX დიზაინის საფუძვლები</h3>
+                            <p>პროგრესი: 45%</p>
+                            <div class="progress-container"><div class="progress-bar" style="width: 45%; background: #f59e0b;"></div></div>
+                            <button class="btn-action">კურსის გაგრძელება</button>
+                        </div>
+                        <div class="course-card">
+                            <span class="badge">მზადების პროცესში</span>
+                            <h3>მონაცემთა სტრუქტურები</h3>
+                            <p>პროგრესი: 0%</p>
+                            <div class="progress-container"><div class="progress-bar" style="width: 0%;"></div></div>
+                            <button class="btn-action disabled">დაწყება</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. სასწავლო გეგმა (Roadmap) -->
+                <div id="roadmap-view" class="view-section">
+                    <div class="section-title-embedded"><h2>🗺️ დეტალური განვითარების რუკა</h2></div>
+                    <div class="roadmap-large-box">
+                        <p class="desc">ხელოვნური ინტელექტის მიერ გენერირებული ოპტიმალური სასწავლო თაიმლაინი:</p>
+                        <div class="timeline" id="large-timeline">
+                            <div class="timeline-step completed">
+                                <h4>ნაბიჯი 1: თეორიული მასალის ათვისება</h4>
+                                <p>სისტემამ ჩაგიწერათ 5 ბაზისური ლექცია და ტექსტური კონსპექტი.</p>
+                            </div>
+                            <div class="timeline-step completed">
+                                <h4>ნაბიჯი 2: პრაქტიკული სავარჯიშოები</h4>
+                                <p>სავარჯიშო კოდები წარმატებით აიტვირთა და შემოწმდა.</p>
+                            </div>
+                            <div class="timeline-step active">
+                                <h4>ნაბიჯი 3: კომპლექსური ქვიზი AI-სთან (მიმდინარე)</h4>
+                                <p>გადადი მთავარ პანელზე და დაასრულე ჩატი ასისტენტთან ეტაპის დასახურად.</p>
+                            </div>
+                            <div class="timeline-step locked">
+                                <h4>ნაბიჯი 4: ფინალური პროექტის შექმნა & სერტიფიკატი</h4>
+                                <p>გაიხსნება მას შემდეგ, რაც ქვიზს 80%-იან ბარიერზე ჩააბარებ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ანალიტიკა -->
+                <div id="analytics-view" class="view-section">
+                    <div class="section-title-embedded"><h2>📊 შენი აკადემიური მაჩვენებლები</h2></div>
+                    <div class="analytics-grid">
+                        <div class="stat-card">
+                            <h5>⏱️ სწავლის დრო</h5>
+                            <h3>14.5 საათი</h3>
+                            <span class="trend">+2.3 სთ ამ კვირაში</span>
+                        </div>
+                        <div class="stat-card">
+                            <h5>🎯 დავალებების სიზუსტე</h5>
+                            <h3>88%</h3>
+                            <span class="trend">უმაღლესი რეიტინგი</span>
+                        </div>
+                        <div class="stat-card">
+                            <h5>🧠 გადაჭრილი ქეისები</h5>
+                            <h3>24 პრობლემა</h3>
+                            <span class="trend">100% AI ვალიდაცია</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ჩემი პროფილი (ზოგადი ვერსია) -->
+                <div id="profile-view" class="view-section">
+                    <div class="section-title-embedded"><h2>👤 სტუდენტის პროფილი</h2></div>
+                    <div class="profile-container">
+                        <div class="profile-header-card">
+                            <div class="big-avatar">👤</div>
+                            <div class="profile-main-info">
+                                <h2>ავტორიზებული მომხმარებელი</h2>
+                                <p>სტუდენტის ID: #984321</p>
+                                <span class="premium-tag">Premium წევრი</span>
+                            </div>
+                        </div>
+                        <div class="profile-details-grid">
+                            <div class="detail-tile">
+                                <strong>მიღწეული ქულები (XP):</strong>
+                                <span class="highlight-text">1,250 ქულა</span>
+                            </div>
+                            <div class="detail-tile">
+                                <strong>მიმდინარე დონე:</strong>
+                                <span class="highlight-text">დონე 4 (Advanced)</span>
+                            </div>
+                            <div class="detail-tile">
+                                <strong>ანგარიშის სტატუსი:</strong>
+                                <span class="status-active">აქტიური</span>
+                            </div>
+                            <div class="detail-tile">
+                                <strong>აქტიური კურსები:</strong>
+                                <span>2 მიმდინარე კურსი</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. პარამეტრები -->
+                <div id="settings-view" class="view-section">
+                    <div class="section-title-embedded"><h2>⚙️ პლატფორმის პარამეტრები</h2></div>
+                    <div class="settings-card">
+                        <div class="form-group">
+                            <label>ელ-ფოსტა</label>
+                            <input type="email" value="student@eduai.ge" placeholder="example@eduai.ge">
+                        </div>
+                        <div class="form-group">
+                            <label>ძირითადი ინტერესი / მიმართულება</label>
+                            <select>
+                                <option>Software Engineering (პროგრამირება)</option>
+                                <option>Data Science (მონაცემთა მეცნიერება)</option>
+                                <option>UI/UX Design (დიზაინი)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>შეტყობინებები</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notify" checked>
+                                <label for="notify">მივიღო ყოველკვირეული პროგრესის რეპორტი იმეილზე</label>
+                            </div>
+                        </div>
+                        <button class="btn-save">ცვლილებების შენახვა</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
